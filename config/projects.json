@@ -1,0 +1,181 @@
+{
+  "databaseChecks": [
+    {
+      "id": "local-mysql",
+      "label": "Local MySQL",
+      "host": "127.0.0.1",
+      "port": 3306
+    }
+  ],
+  "builds": [
+    {
+      "id": "sea-battle-build",
+      "label": "Sea Battle build",
+      "cwd": "/Users/parents/Developer/sea-battle",
+      "command": ["npm", "run", "build"],
+      "distDir": "dist",
+      "sourceDirs": ["src"],
+      "sourceFiles": ["package.json", "vite.config.js"],
+      "logFile": "sea-battle-build.log"
+    },
+    {
+      "id": "tetris-build",
+      "label": "Tetris build",
+      "cwd": "/Users/parents/Developer/Tetris",
+      "command": ["npm", "run", "build"],
+      "distDir": "dist",
+      "sourceDirs": ["src"],
+      "sourceFiles": ["package.json", "vite.config.js"],
+      "logFile": "tetris-build.log"
+    }
+  ],
+  "services": [
+    {
+      "id": "petnest-backend",
+      "showcase": "PetNest",
+      "label": "PetNest API",
+      "type": "backend",
+      "cwd": "/Users/parents/Developer/PetNest/petNest-backend",
+      "command": ["npm", "run", "dev"],
+      "installCheckPaths": ["node_modules"],
+      "envFiles": [".env"],
+      "env": {
+        "PORT": "4100",
+        "CLIENT_URL": "http://127.0.0.1:5174",
+        "APP_BASE_URL": "http://127.0.0.1:5174"
+      },
+      "healthUrl": "http://127.0.0.1:4100/api/health",
+      "logFile": "petnest-backend.log",
+      "startupTimeoutMs": 120000
+    },
+    {
+      "id": "chocolate-backend",
+      "showcase": "Chocolate Craft House",
+      "label": "Chocolate API",
+      "type": "backend",
+      "cwd": "/Users/parents/Developer/Project Chocolate Craft House/chocolate_backend/server",
+      "command": ["npm", "run", "dev"],
+      "installCheckPaths": ["node_modules"],
+      "envFiles": [".env"],
+      "env": {
+        "PORT": "3101",
+        "CLIENT_URL": "http://localhost:5175"
+      },
+      "healthUrl": "http://localhost:3101/api/health",
+      "logFile": "chocolate-backend.log",
+      "startupTimeoutMs": 90000
+    },
+    {
+      "id": "english4u-backend",
+      "showcase": "English4U",
+      "label": "English4U API",
+      "type": "backend",
+      "cwd": "/Users/parents/Developer/Project English4U/english4u-backend",
+      "command": ["npm", "run", "dev"],
+      "installCheckPaths": ["node_modules"],
+      "envFiles": [".env"],
+      "env": {
+        "PORT": "4200",
+        "CLIENT_URL": "http://localhost:5176"
+      },
+      "healthUrl": "http://localhost:4200/api/health",
+      "logFile": "english4u-backend.log",
+      "startupTimeoutMs": 60000
+    },
+    {
+      "id": "petnest-frontend",
+      "showcase": "PetNest",
+      "label": "PetNest",
+      "type": "frontend",
+      "cwd": "/Users/parents/Developer/PetNest/petNest-frontend",
+      "command": ["npm", "run", "dev", "--", "--host", "127.0.0.1", "--port", "5174"],
+      "installCheckPaths": ["node_modules"],
+      "env": {
+        "VITE_API_URL": "http://127.0.0.1:4100/api"
+      },
+      "healthUrl": "http://127.0.0.1:5174",
+      "publicUrl": "http://127.0.0.1:5174",
+      "openTab": true,
+      "logFile": "petnest-frontend.log",
+      "startupTimeoutMs": 60000
+    },
+    {
+      "id": "chocolate-frontend",
+      "showcase": "Chocolate Craft House",
+      "label": "Chocolate Craft House",
+      "type": "frontend",
+      "cwd": "/Users/parents/Developer/Project Chocolate Craft House/chocolate_frontend/client",
+      "command": ["npm", "run", "dev", "--", "--host", "localhost", "--port", "5175"],
+      "installCheckPaths": ["node_modules"],
+      "env": {
+        "VITE_API_URL": "http://localhost:3101/api"
+      },
+      "healthUrl": "http://localhost:5175",
+      "publicUrl": "http://localhost:5175",
+      "openTab": true,
+      "logFile": "chocolate-frontend.log",
+      "startupTimeoutMs": 60000
+    },
+    {
+      "id": "english4u-frontend",
+      "showcase": "English4U",
+      "label": "English4U",
+      "type": "frontend",
+      "cwd": "/Users/parents/Developer/Project English4U/english4u-frontend",
+      "command": ["npm", "run", "dev", "--", "--host", "localhost", "--port", "5176"],
+      "installCheckPaths": ["node_modules"],
+      "env": {
+        "VITE_API_URL": "http://localhost:4200/api"
+      },
+      "healthUrl": "http://localhost:5176",
+      "publicUrl": "http://localhost:5176",
+      "openTab": true,
+      "logFile": "english4u-frontend.log",
+      "startupTimeoutMs": 60000
+    },
+    {
+      "id": "sea-battle-preview",
+      "showcase": "Sea Battle",
+      "label": "Sea Battle",
+      "type": "preview",
+      "cwd": "/Users/parents/Developer/sea-battle",
+      "command": ["npm", "run", "preview", "--", "--host", "localhost", "--port", "4173"],
+      "installCheckPaths": ["node_modules", "dist"],
+      "healthUrl": "http://localhost:4173",
+      "publicUrl": "http://localhost:4173",
+      "openTab": true,
+      "logFile": "sea-battle-preview.log",
+      "startupTimeoutMs": 45000
+    },
+    {
+      "id": "tetris-preview",
+      "showcase": "Tetris",
+      "label": "Tetris",
+      "type": "preview",
+      "cwd": "/Users/parents/Developer/Tetris",
+      "command": ["npm", "run", "preview", "--", "--host", "localhost", "--port", "4174"],
+      "installCheckPaths": ["node_modules", "dist"],
+      "healthUrl": "http://localhost:4174",
+      "publicUrl": "http://localhost:4174",
+      "openTab": true,
+      "logFile": "tetris-preview.log",
+      "startupTimeoutMs": 45000
+    },
+    {
+      "id": "demo-control",
+      "showcase": "Control",
+      "label": "Demo Control",
+      "type": "control",
+      "cwd": "/Users/parents/Developer/demo-showcase",
+      "command": ["node", "scripts/control-server.mjs"],
+      "env": {
+        "CONTROL_PORT": "4180"
+      },
+      "healthUrl": "http://127.0.0.1:4180/health",
+      "publicUrl": "http://127.0.0.1:4180",
+      "openTab": true,
+      "logFile": "demo-control.log",
+      "startupTimeoutMs": 30000
+    }
+  ]
+}

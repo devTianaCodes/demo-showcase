@@ -1,0 +1,16 @@
+{
+  "name": "demo-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/restart.mjs",
+    "restart": "node scripts/restart.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "prepare": "node scripts/prepare.mjs",
+    "start": "node scripts/start.mjs",
+    "stop": "node scripts/stop.mjs",
+    "force-stop": "node scripts/force-stop.mjs",
+    "status": "node scripts/check-services.mjs",
+    "open": "node scripts/open-firefox.mjs"
+  }
+}
